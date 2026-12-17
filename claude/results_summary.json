@@ -1,0 +1,987 @@
+{
+  "cleaning": {
+    "source": "../data/MLNN_assignment_data_2026A.xlsx, sheet 'Data'",
+    "rows_read": 776,
+    "columns": [
+      "Pregnancies",
+      "glucose_level (mg/dL)",
+      "Blood Pressure",
+      "SKIN_THICKNESS",
+      "Insulin (mu U/ml)",
+      "BMI",
+      "Diabetes_Pedigree_Func",
+      "Age",
+      "Outcome / Target"
+    ],
+    "cells_total": 6984,
+    "cells_recovered_total": 722,
+    "missing_markers_total": 157,
+    "cells_plain_numeric": 6105,
+    "recovered_by_column": {
+      "Pregnancies": {
+        "total": 43,
+        "by_type": {
+          "quotes": 43
+        }
+      },
+      "glucose_level (mg/dL)": {
+        "total": 66,
+        "by_type": {
+          "unit": 66
+        }
+      },
+      "Blood Pressure": {
+        "total": 67,
+        "by_type": {
+          "unit": 67
+        }
+      },
+      "Insulin (mu U/ml)": {
+        "total": 16,
+        "by_type": {
+          "word_to_number": 16
+        }
+      },
+      "BMI": {
+        "total": 85,
+        "by_type": {
+          "unit": 58,
+          "decimal_comma": 27
+        }
+      },
+      "Diabetes_Pedigree_Func": {
+        "total": 119,
+        "by_type": {
+          "quotes": 37,
+          "decimal_comma": 82
+        }
+      },
+      "Outcome / Target": {
+        "total": 326,
+        "by_type": {
+          "label_to_0_1": 326
+        }
+      }
+    },
+    "missing_by_column": {
+      "Pregnancies": {
+        "total": 25,
+        "by_marker": {
+          "placeholder": 25
+        }
+      },
+      "glucose_level (mg/dL)": {
+        "total": 34,
+        "by_marker": {
+          "placeholder": 34
+        }
+      },
+      "Blood Pressure": {
+        "total": 30,
+        "by_marker": {
+          "placeholder": 21,
+          "sentinel_-999": 9
+        }
+      },
+      "Insulin (mu U/ml)": {
+        "total": 47,
+        "by_marker": {
+          "placeholder": 47
+        }
+      },
+      "BMI": {
+        "total": 21,
+        "by_marker": {
+          "placeholder": 21
+        }
+      }
+    },
+    "duplicate_rows_removed": 8,
+    "rows_after_dedupe": 768,
+    "class_counts_before_dedupe": {
+      "0": 505,
+      "1": 271
+    },
+    "class_counts_after_dedupe": {
+      "0": 500,
+      "1": 268
+    },
+    "nan_after_cleaning_by_column": {
+      "Pregnancies": 25,
+      "glucose_level (mg/dL)": 34,
+      "Blood Pressure": 30,
+      "SKIN_THICKNESS": 0,
+      "Insulin (mu U/ml)": 47,
+      "BMI": 20,
+      "Diabetes_Pedigree_Func": 0,
+      "Age": 0,
+      "Outcome / Target": 0
+    }
+  },
+  "eda": {
+    "rows": 768,
+    "class_counts": {
+      "0": 500,
+      "1": 268
+    },
+    "non_missing_by_feature": {
+      "Pregnancies": 743,
+      "glucose_level (mg/dL)": 734,
+      "Blood Pressure": 738,
+      "SKIN_THICKNESS": 768,
+      "Insulin (mu U/ml)": 721,
+      "BMI": 748,
+      "Diabetes_Pedigree_Func": 768,
+      "Age": 768
+    },
+    "plots": [
+      "1_class_counts_barh.png",
+      "2_feature_histograms_kde.png",
+      "3_kendall_tau_heatmap.png",
+      "4_glucose_vs_age_scatter.png"
+    ]
+  },
+  "modelling": {
+    "seed": 163,
+    "splits": {
+      "84_16": {
+        "sizes": {
+          "train": 645,
+          "test": 123,
+          "train_sub": 516,
+          "validation": 129
+        },
+        "test_metrics": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "accuracy": 0.691057,
+            "balanced_accuracy": 0.644186,
+            "mcc": 0.299835,
+            "cohen_kappa": 0.297987,
+            "precision": 0.567568,
+            "recall_sensitivity": 0.488372,
+            "specificity": 0.8,
+            "npv": 0.744186,
+            "f1": 0.525,
+            "roc_auc": 0.780233,
+            "pr_auc": 0.636525,
+            "brier": 0.182028,
+            "log_loss": 0.529945,
+            "tn": 64,
+            "fp": 16,
+            "fn": 22,
+            "tp": 21,
+            "fnr": 0.511628,
+            "fpr": 0.2
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "accuracy": 0.699187,
+            "balanced_accuracy": 0.655814,
+            "mcc": 0.321599,
+            "cohen_kappa": 0.320239,
+            "precision": 0.578947,
+            "recall_sensitivity": 0.511628,
+            "specificity": 0.8,
+            "npv": 0.752941,
+            "f1": 0.54321,
+            "roc_auc": 0.799128,
+            "pr_auc": 0.683448,
+            "brier": 0.173952,
+            "log_loss": 0.509602,
+            "tn": 64,
+            "fp": 16,
+            "fn": 21,
+            "tp": 22,
+            "fnr": 0.488372,
+            "fpr": 0.2
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "accuracy": 0.731707,
+            "balanced_accuracy": 0.69157,
+            "mcc": 0.395398,
+            "cohen_kappa": 0.393727,
+            "precision": 0.631579,
+            "recall_sensitivity": 0.55814,
+            "specificity": 0.825,
+            "npv": 0.776471,
+            "f1": 0.592593,
+            "roc_auc": 0.768605,
+            "pr_auc": 0.642889,
+            "brier": 0.222389,
+            "log_loss": 0.761045,
+            "tn": 66,
+            "fp": 14,
+            "fn": 19,
+            "tp": 24,
+            "fnr": 0.44186,
+            "fpr": 0.175
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "accuracy": 0.715447,
+            "balanced_accuracy": 0.673692,
+            "mcc": 0.358499,
+            "cohen_kappa": 0.356983,
+            "precision": 0.605263,
+            "recall_sensitivity": 0.534884,
+            "specificity": 0.8125,
+            "npv": 0.764706,
+            "f1": 0.567901,
+            "roc_auc": 0.798256,
+            "pr_auc": 0.650522,
+            "brier": 0.181931,
+            "log_loss": 0.544171,
+            "tn": 65,
+            "fp": 15,
+            "fn": 20,
+            "tp": 23,
+            "fnr": 0.465116,
+            "fpr": 0.1875
+          }
+        ],
+        "train_metrics": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "cohen_kappa": 1.0,
+            "precision": 1.0,
+            "recall_sensitivity": 1.0,
+            "specificity": 1.0,
+            "npv": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.02151,
+            "log_loss": 0.126593,
+            "tn": 420,
+            "fp": 0,
+            "fn": 0,
+            "tp": 225,
+            "fnr": 0.0,
+            "fpr": 0.0
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "accuracy": 0.950388,
+            "balanced_accuracy": 0.940238,
+            "mcc": 0.890185,
+            "cohen_kappa": 0.889655,
+            "precision": 0.948837,
+            "recall_sensitivity": 0.906667,
+            "specificity": 0.97381,
+            "npv": 0.951163,
+            "f1": 0.927273,
+            "roc_auc": 0.993376,
+            "pr_auc": 0.988137,
+            "brier": 0.057956,
+            "log_loss": 0.227248,
+            "tn": 409,
+            "fp": 11,
+            "fn": 21,
+            "tp": 204,
+            "fnr": 0.093333,
+            "fpr": 0.02619
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "cohen_kappa": 1.0,
+            "precision": 1.0,
+            "recall_sensitivity": 1.0,
+            "specificity": 1.0,
+            "npv": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.001608,
+            "log_loss": 0.028289,
+            "tn": 420,
+            "fp": 0,
+            "fn": 0,
+            "tp": 225,
+            "fnr": 0.0,
+            "fpr": 0.0
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "accuracy": 0.922481,
+            "balanced_accuracy": 0.90746,
+            "mcc": 0.827838,
+            "cohen_kappa": 0.826864,
+            "precision": 0.914692,
+            "recall_sensitivity": 0.857778,
+            "specificity": 0.957143,
+            "npv": 0.926267,
+            "f1": 0.885321,
+            "roc_auc": 0.977312,
+            "pr_auc": 0.961041,
+            "brier": 0.068168,
+            "log_loss": 0.242105,
+            "tn": 402,
+            "fp": 18,
+            "fn": 32,
+            "tp": 193,
+            "fnr": 0.142222,
+            "fpr": 0.042857
+          }
+        ],
+        "bootstrap_mcc_ci": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "test_mcc": 0.299835,
+            "ci95_low": 0.124173,
+            "ci95_high": 0.479781
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "test_mcc": 0.321599,
+            "ci95_low": 0.13477,
+            "ci95_high": 0.497021
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "test_mcc": 0.395398,
+            "ci95_low": 0.216217,
+            "ci95_high": 0.579764
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "test_mcc": 0.358499,
+            "ci95_low": 0.187217,
+            "ci95_high": 0.527661
+          }
+        ],
+        "false_negatives_vs_positives": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "false_negatives": 22,
+            "false_positives": 16,
+            "fnr": 0.511628,
+            "fpr": 0.2,
+            "fn_to_fp_ratio": 1.375
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "false_negatives": 21,
+            "false_positives": 16,
+            "fnr": 0.488372,
+            "fpr": 0.2,
+            "fn_to_fp_ratio": 1.3125
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "false_negatives": 19,
+            "false_positives": 14,
+            "fnr": 0.44186,
+            "fpr": 0.175,
+            "fn_to_fp_ratio": 1.357143
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "false_negatives": 20,
+            "false_positives": 15,
+            "fnr": 0.465116,
+            "fpr": 0.1875,
+            "fn_to_fp_ratio": 1.333333
+          }
+        ],
+        "cv": {
+          "RF": {
+            "best_params": {
+              "max_depth": null,
+              "max_features": 0.5,
+              "min_samples_leaf": 3
+            },
+            "cv_mcc_mean": 0.473515,
+            "cv_mcc_std": 0.091122,
+            "cv_balanced_accuracy_mean": 0.728068,
+            "cv_roc_auc_mean": 0.829395
+          },
+          "XGB": {
+            "best_params": {
+              "learning_rate": 0.1,
+              "max_depth": 3,
+              "n_estimators": 150
+            },
+            "cv_mcc_mean": 0.45726,
+            "cv_mcc_std": 0.15317,
+            "cv_balanced_accuracy_mean": 0.722224,
+            "cv_roc_auc_mean": 0.817852
+          }
+        },
+        "learning_curves": {
+          "RF default": {
+            "steps": 100,
+            "final_mcc_train": 1.0,
+            "final_mcc_val": 0.522222,
+            "final_logloss_train": 0.128856,
+            "final_logloss_val": 0.467791,
+            "best_mcc_val": 0.536976,
+            "best_mcc_val_step": 67,
+            "best_logloss_val_step": 81
+          },
+          "RF tuned": {
+            "steps": 300,
+            "final_mcc_train": 0.875502,
+            "final_mcc_val": 0.513404,
+            "final_logloss_train": 0.228734,
+            "final_logloss_val": 0.495715,
+            "best_mcc_val": 0.552052,
+            "best_mcc_val_step": 3,
+            "best_logloss_val_step": 72
+          },
+          "XGB default": {
+            "steps": 100,
+            "final_mcc_train": 1.0,
+            "final_mcc_val": 0.493955,
+            "final_logloss_train": 0.026233,
+            "final_logloss_val": 0.678956,
+            "best_mcc_val": 0.597441,
+            "best_mcc_val_step": 9,
+            "best_logloss_val_step": 12
+          },
+          "XGB tuned": {
+            "steps": 150,
+            "final_mcc_train": 0.897398,
+            "final_mcc_val": 0.443542,
+            "final_logloss_train": 0.211256,
+            "final_logloss_val": 0.518219,
+            "best_mcc_val": 0.498054,
+            "best_mcc_val_step": 64,
+            "best_logloss_val_step": 54
+          }
+        },
+        "importance": {
+          "RF impurity (MDI)": {
+            "Pregnancies": 0.076053,
+            "glucose_level (mg/dL)": 0.28882,
+            "Blood Pressure": 0.053668,
+            "SKIN_THICKNESS": 0.086099,
+            "Insulin (mu U/ml)": 0.15737,
+            "BMI": 0.141253,
+            "Diabetes_Pedigree_Func": 0.090464,
+            "Age": 0.106274
+          },
+          "XGB gain (normalised)": {
+            "Pregnancies": 0.10592,
+            "glucose_level (mg/dL)": 0.284287,
+            "Blood Pressure": 0.081513,
+            "SKIN_THICKNESS": 0.0839,
+            "Insulin (mu U/ml)": 0.090024,
+            "BMI": 0.159161,
+            "Diabetes_Pedigree_Func": 0.079126,
+            "Age": 0.11607
+          },
+          "RF permutation (val MCC drop)": {
+            "Pregnancies": 0.057537,
+            "glucose_level (mg/dL)": 0.28593,
+            "Blood Pressure": 0.026028,
+            "SKIN_THICKNESS": 0.026238,
+            "Insulin (mu U/ml)": 0.02798,
+            "BMI": 0.079195,
+            "Diabetes_Pedigree_Func": 0.043464,
+            "Age": -0.00116
+          },
+          "XGB permutation (val MCC drop)": {
+            "Pregnancies": 0.065268,
+            "glucose_level (mg/dL)": 0.228407,
+            "Blood Pressure": -0.023633,
+            "SKIN_THICKNESS": 0.018935,
+            "Insulin (mu U/ml)": 0.006767,
+            "BMI": 0.064204,
+            "Diabetes_Pedigree_Func": 0.008795,
+            "Age": -0.014202
+          }
+        },
+        "confusion": {
+          "RF default": [
+            [
+              64,
+              16
+            ],
+            [
+              22,
+              21
+            ]
+          ],
+          "RF tuned": [
+            [
+              64,
+              16
+            ],
+            [
+              21,
+              22
+            ]
+          ],
+          "XGB default": [
+            [
+              66,
+              14
+            ],
+            [
+              19,
+              24
+            ]
+          ],
+          "XGB tuned": [
+            [
+              65,
+              15
+            ],
+            [
+              20,
+              23
+            ]
+          ]
+        }
+      },
+      "68_32": {
+        "sizes": {
+          "train": 522,
+          "test": 246,
+          "train_sub": 417,
+          "validation": 105
+        },
+        "test_metrics": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "accuracy": 0.727642,
+            "balanced_accuracy": 0.70189,
+            "mcc": 0.402712,
+            "cohen_kappa": 0.402696,
+            "precision": 0.609195,
+            "recall_sensitivity": 0.616279,
+            "specificity": 0.7875,
+            "npv": 0.792453,
+            "f1": 0.612717,
+            "roc_auc": 0.811337,
+            "pr_auc": 0.675696,
+            "brier": 0.168851,
+            "log_loss": 0.500309,
+            "tn": 126,
+            "fp": 34,
+            "fn": 33,
+            "tp": 53,
+            "fnr": 0.383721,
+            "fpr": 0.2125
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "accuracy": 0.739837,
+            "balanced_accuracy": 0.716642,
+            "mcc": 0.431035,
+            "cohen_kappa": 0.430967,
+            "precision": 0.625,
+            "recall_sensitivity": 0.639535,
+            "specificity": 0.79375,
+            "npv": 0.803797,
+            "f1": 0.632184,
+            "roc_auc": 0.819113,
+            "pr_auc": 0.690173,
+            "brier": 0.165612,
+            "log_loss": 0.493558,
+            "tn": 127,
+            "fp": 33,
+            "fn": 31,
+            "tp": 55,
+            "fnr": 0.360465,
+            "fpr": 0.20625
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "accuracy": 0.711382,
+            "balanced_accuracy": 0.681323,
+            "mcc": 0.363638,
+            "cohen_kappa": 0.363623,
+            "precision": 0.588235,
+            "recall_sensitivity": 0.581395,
+            "specificity": 0.78125,
+            "npv": 0.776398,
+            "f1": 0.584795,
+            "roc_auc": 0.778924,
+            "pr_auc": 0.624995,
+            "brier": 0.227789,
+            "log_loss": 0.820728,
+            "tn": 125,
+            "fp": 35,
+            "fn": 36,
+            "tp": 50,
+            "fnr": 0.418605,
+            "fpr": 0.21875
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "accuracy": 0.739837,
+            "balanced_accuracy": 0.713953,
+            "mcc": 0.427907,
+            "cohen_kappa": 0.427907,
+            "precision": 0.627907,
+            "recall_sensitivity": 0.627907,
+            "specificity": 0.8,
+            "npv": 0.8,
+            "f1": 0.627907,
+            "roc_auc": 0.816352,
+            "pr_auc": 0.673058,
+            "brier": 0.170929,
+            "log_loss": 0.513815,
+            "tn": 128,
+            "fp": 32,
+            "fn": 32,
+            "tp": 54,
+            "fnr": 0.372093,
+            "fpr": 0.2
+          }
+        ],
+        "train_metrics": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "cohen_kappa": 1.0,
+            "precision": 1.0,
+            "recall_sensitivity": 1.0,
+            "specificity": 1.0,
+            "npv": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.021686,
+            "log_loss": 0.127184,
+            "tn": 340,
+            "fp": 0,
+            "fn": 0,
+            "tp": 182,
+            "fnr": 0.0,
+            "fpr": 0.0
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "accuracy": 0.931034,
+            "balanced_accuracy": 0.913866,
+            "mcc": 0.847004,
+            "cohen_kappa": 0.844991,
+            "precision": 0.939759,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.970588,
+            "npv": 0.926966,
+            "f1": 0.896552,
+            "roc_auc": 0.984421,
+            "pr_auc": 0.972449,
+            "brier": 0.068601,
+            "log_loss": 0.252442,
+            "tn": 330,
+            "fp": 10,
+            "fn": 26,
+            "tp": 156,
+            "fnr": 0.142857,
+            "fpr": 0.029412
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "cohen_kappa": 1.0,
+            "precision": 1.0,
+            "recall_sensitivity": 1.0,
+            "specificity": 1.0,
+            "npv": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.001565,
+            "log_loss": 0.0275,
+            "tn": 340,
+            "fp": 0,
+            "fn": 0,
+            "tp": 182,
+            "fnr": 0.0,
+            "fpr": 0.0
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "accuracy": 0.885057,
+            "balanced_accuracy": 0.860698,
+            "mcc": 0.743088,
+            "cohen_kappa": 0.740299,
+            "precision": 0.876543,
+            "recall_sensitivity": 0.78022,
+            "specificity": 0.941176,
+            "npv": 0.888889,
+            "f1": 0.825581,
+            "roc_auc": 0.95118,
+            "pr_auc": 0.919197,
+            "brier": 0.090704,
+            "log_loss": 0.303335,
+            "tn": 320,
+            "fp": 20,
+            "fn": 40,
+            "tp": 142,
+            "fnr": 0.21978,
+            "fpr": 0.058824
+          }
+        ],
+        "bootstrap_mcc_ci": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "test_mcc": 0.402712,
+            "ci95_low": 0.280549,
+            "ci95_high": 0.52445
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "test_mcc": 0.431035,
+            "ci95_low": 0.310542,
+            "ci95_high": 0.550776
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "test_mcc": 0.363638,
+            "ci95_low": 0.242261,
+            "ci95_high": 0.492619
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "test_mcc": 0.427907,
+            "ci95_low": 0.306398,
+            "ci95_high": 0.549156
+          }
+        ],
+        "false_negatives_vs_positives": [
+          {
+            "model": "RF",
+            "variant": "default",
+            "false_negatives": 33,
+            "false_positives": 34,
+            "fnr": 0.383721,
+            "fpr": 0.2125,
+            "fn_to_fp_ratio": 0.970588
+          },
+          {
+            "model": "RF",
+            "variant": "tuned",
+            "false_negatives": 31,
+            "false_positives": 33,
+            "fnr": 0.360465,
+            "fpr": 0.20625,
+            "fn_to_fp_ratio": 0.939394
+          },
+          {
+            "model": "XGB",
+            "variant": "default",
+            "false_negatives": 36,
+            "false_positives": 35,
+            "fnr": 0.418605,
+            "fpr": 0.21875,
+            "fn_to_fp_ratio": 1.028571
+          },
+          {
+            "model": "XGB",
+            "variant": "tuned",
+            "false_negatives": 32,
+            "false_positives": 32,
+            "fnr": 0.372093,
+            "fpr": 0.2,
+            "fn_to_fp_ratio": 1.0
+          }
+        ],
+        "cv": {
+          "RF": {
+            "best_params": {
+              "max_depth": 8,
+              "max_features": 0.5,
+              "min_samples_leaf": 3
+            },
+            "cv_mcc_mean": 0.519664,
+            "cv_mcc_std": 0.151239,
+            "cv_balanced_accuracy_mean": 0.753947,
+            "cv_roc_auc_mean": 0.831846
+          },
+          "XGB": {
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 3,
+              "n_estimators": 150
+            },
+            "cv_mcc_mean": 0.493457,
+            "cv_mcc_std": 0.161236,
+            "cv_balanced_accuracy_mean": 0.742509,
+            "cv_roc_auc_mean": 0.825783
+          }
+        },
+        "learning_curves": {
+          "RF default": {
+            "steps": 100,
+            "final_mcc_train": 1.0,
+            "final_mcc_val": 0.436123,
+            "final_logloss_train": 0.129636,
+            "final_logloss_val": 0.51615,
+            "best_mcc_val": 0.480712,
+            "best_mcc_val_step": 94,
+            "best_logloss_val_step": 34
+          },
+          "RF tuned": {
+            "steps": 300,
+            "final_mcc_train": 0.866905,
+            "final_mcc_val": 0.391534,
+            "final_logloss_train": 0.244926,
+            "final_logloss_val": 0.515376,
+            "best_mcc_val": 0.594391,
+            "best_mcc_val_step": 8,
+            "best_logloss_val_step": 9
+          },
+          "XGB default": {
+            "steps": 100,
+            "final_mcc_train": 1.0,
+            "final_mcc_val": 0.451107,
+            "final_logloss_train": 0.0272,
+            "final_logloss_val": 0.791207,
+            "best_mcc_val": 0.523917,
+            "best_mcc_val_step": 7,
+            "best_logloss_val_step": 7
+          },
+          "XGB tuned": {
+            "steps": 150,
+            "final_mcc_train": 0.766059,
+            "final_mcc_val": 0.346945,
+            "final_logloss_train": 0.276435,
+            "final_logloss_val": 0.536571,
+            "best_mcc_val": 0.595501,
+            "best_mcc_val_step": 22,
+            "best_logloss_val_step": 46
+          }
+        },
+        "importance": {
+          "RF impurity (MDI)": {
+            "Pregnancies": 0.075031,
+            "glucose_level (mg/dL)": 0.273532,
+            "Blood Pressure": 0.04718,
+            "SKIN_THICKNESS": 0.072405,
+            "Insulin (mu U/ml)": 0.211016,
+            "BMI": 0.120798,
+            "Diabetes_Pedigree_Func": 0.080509,
+            "Age": 0.119527
+          },
+          "XGB gain (normalised)": {
+            "Pregnancies": 0.099178,
+            "glucose_level (mg/dL)": 0.230983,
+            "Blood Pressure": 0.054118,
+            "SKIN_THICKNESS": 0.074659,
+            "Insulin (mu U/ml)": 0.262862,
+            "BMI": 0.120626,
+            "Diabetes_Pedigree_Func": 0.06058,
+            "Age": 0.096993
+          },
+          "RF permutation (val MCC drop)": {
+            "Pregnancies": 0.035052,
+            "glucose_level (mg/dL)": 0.199921,
+            "Blood Pressure": -0.023693,
+            "SKIN_THICKNESS": -0.057546,
+            "Insulin (mu U/ml)": -0.038981,
+            "BMI": 0.033134,
+            "Diabetes_Pedigree_Func": -0.040536,
+            "Age": -0.013035
+          },
+          "XGB permutation (val MCC drop)": {
+            "Pregnancies": 0.023397,
+            "glucose_level (mg/dL)": 0.120776,
+            "Blood Pressure": -0.049314,
+            "SKIN_THICKNESS": -0.111277,
+            "Insulin (mu U/ml)": -0.047889,
+            "BMI": -0.003651,
+            "Diabetes_Pedigree_Func": -0.081866,
+            "Age": -0.003317
+          }
+        },
+        "confusion": {
+          "RF default": [
+            [
+              126,
+              34
+            ],
+            [
+              33,
+              53
+            ]
+          ],
+          "RF tuned": [
+            [
+              127,
+              33
+            ],
+            [
+              31,
+              55
+            ]
+          ],
+          "XGB default": [
+            [
+              125,
+              35
+            ],
+            [
+              36,
+              50
+            ]
+          ],
+          "XGB tuned": [
+            [
+              128,
+              32
+            ],
+            [
+              32,
+              54
+            ]
+          ]
+        }
+      }
+    },
+    "plots": [
+      "1_class_counts_barh.png",
+      "2_feature_histograms_kde.png",
+      "3_kendall_tau_heatmap.png",
+      "4_glucose_vs_age_scatter.png",
+      "confusion_matrices.png",
+      "feature_importance.png",
+      "learning_curves_logloss.png",
+      "learning_curves_mcc.png"
+    ]
+  }
+}
